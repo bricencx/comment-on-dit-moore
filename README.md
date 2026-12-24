@@ -8,6 +8,6 @@ Imagier parlant français-mooré pour les enfants. Tout le site tient dans ces f
 
 ## Sources
 
-- Mots : dictionnaire mooré-français-anglais d'Urs Niggli. **Accord à obtenir avant de rendre ce dépôt public.**
+- Mots : dictionnaire mooré-français-anglais d'Urs Niggli.
 - Voix mooré : MMS de Meta, CC BY-NC 4.0, sans usage commercial, et quelques enregistrements personnels.
 - Voix française : Siwis, de Piper, CC BY 4.0.
