@@ -4,7 +4,7 @@ Imagier parlant français-mooré pour les enfants. Tout le site tient dans ces f
 
 - `index.html` : l'appli et la liste des mots
 - `son-images.json`, `son-autres.json` : les voix
-- `hors-ligne.js` : garde l'appli sur l'appareil. Changer le numéro `moore-2` à chaque mise à jour du site.
+- `hors-ligne.js` : garde l'appli sur l'appareil. Changer le numéro `moore-3` à chaque mise à jour du site.
 
 ## Sources
 
