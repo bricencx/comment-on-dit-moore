@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comment on dit.. en mooré?</title>
+<meta name="description" content="Imagier parlant français-mooré : écoute les mots, compte et joue en images.">
+<meta name="theme-color" content="#1f2a78"><link rel="manifest" href="manifest.json"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<style>
+@font-face{font-family:Andika;src:url(andika-400.woff2);font-weight:400}@font-face{font-family:Andika;src:url(andika-700.woff2);font-weight:700}
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1433);--ink:light-dark(#141a45,#f3f1ff);--soft:light-dark(#4c5279,#b9bde0);--line:light-dark(#d5d8ea,#333a6b);--hero:#1f2a78;--sun:#ffc928;--red:#d8322a;--act:light-dark(#1f2a78,#ffc928);--on:light-dark(#fff,#141a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Andika,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+.in{max-width:980px;margin:auto;padding-inline:16px}
+header{background:var(--hero);color:#fff;padding-top:22px}
+.weave{height:22px;margin-top:22px;background:repeating-linear-gradient(90deg,var(--sun) 0 26px,#fff 26px 32px,var(--red) 32px 58px,#fff 58px 64px,#141a45 64px 90px,#fff 90px 96px)}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.05;margin:0 0 14px}
+#q{width:100%;height:56px;border:0;border-radius:12px;padding:0 16px;font-size:19px;background:#fff;color:#141a45}
+#q::placeholder{color:#62678c}
+#big{display:grid;align-content:center;min-height:212px;padding-top:18px}
+#big .fr{font-size:19px;color:#d9dcff}
+#big .mo{font-size:clamp(38px,11vw,76px);line-height:1.12;font-weight:700;color:var(--sun);overflow-wrap:break-word}
+#big .tip{font-size:15px;color:#d9dcff;margin-top:8px}
+#big .pic{font-size:34px;line-height:1.2}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+header button{background:transparent;border:2px solid #8e97e0;color:#fff;border-radius:10px;padding:4px 14px}
+#ecoute{background:var(--sun);border-color:var(--sun);color:#141a45;font-weight:700;padding-inline:22px}
+header button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#141a45}
+nav{display:flex;gap:8px;overflow-x:auto;padding:16px 0 12px}
+nav button{flex:none;border:2px solid var(--line);background:none;border-radius:10px;padding:4px 14px}
+nav button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--on)}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));column-gap:28px}
+li button{width:100%;display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 0}
+ul.np i{display:none}ul.np button{grid-template-columns:minmax(0,1fr)}li i{font-style:normal;font-size:24px}li b{display:block;font-size:20px;line-height:1.3}li span span{color:var(--soft);font-size:16px}
+li em{font-style:normal;color:light-dark(#b3221b,#ff9c94);font-size:14px;display:block}
+#none{padding:18px 0}
+html,body{height:100%}
+#kid,#jeu{height:100%;min-height:560px;display:grid;background:#1f2a78;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#kid{grid-template-rows:auto minmax(0,1fr) auto auto}
+#kid button,#jeu button{border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#kid button:active,#jeu button:active{transform:scale(.95)}
+#th{display:flex;gap:10px;overflow-x:auto;padding:14px 16px 10px;scrollbar-width:none}
+#th button{flex:none;width:76px;height:80px;border-radius:18px;background:#34409a;color:#fff;font-size:13px;line-height:1.2;padding:4px;display:grid;place-items:center;align-content:center}
+#th span{font-size:34px;line-height:1.2}
+#th button[aria-pressed=true]{background:#fff;color:#141a45}
+#carte{margin:4px 16px;border-radius:32px;background:var(--c,#ffc928);color:#141a45;display:grid;place-content:center;justify-items:center;text-align:center;padding:12px;gap:4px;overflow:hidden}
+#carte .im{font-size:min(44vw,25vh,240px);line-height:1.12;font-weight:700}
+#carte .m{font-size:clamp(34px,min(11vw,7vh),64px);font-weight:700;line-height:1.12;overflow-wrap:anywhere}
+#carte .f{font-size:20px;line-height:1.3}
+.pop{animation:pop .28s ease-out}@keyframes pop{from{transform:scale(.8);opacity:.3}}
+#bas{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;gap:12px;align-items:center;padding:12px 16px 4px;max-width:620px;width:100%;margin:auto}
+#bas button{height:72px;border-radius:24px;background:#34409a;color:#fff;display:grid;place-items:center;font-size:13px;line-height:1.1;padding:4px}
+#avant,#apres{background:#ffc928!important;color:#141a45!important}#bas svg{width:34px;height:34px;display:block}
+#hasard{height:92px!important;background:#d8322a!important;font-size:25px!important;font-weight:700;grid-auto-flow:column;justify-content:center;gap:14px;box-shadow:0 7px 0 #8f1d17}
+#hasard:active{box-shadow:0 2px 0 #8f1d17;transform:translateY(5px)!important}
+#hasard svg{width:50px;height:50px}
+#kid .lien,#jeu .lien{background:none;color:#d9dcff;font-size:15px;text-decoration:underline;justify-self:center;padding:0 16px}
+#jeu{grid-template-rows:auto auto minmax(0,1fr) auto;padding:12px 16px;gap:12px}
+#haut{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#haut button{background:#34409a;color:#fff;border-radius:18px;padding:0 18px;height:52px}
+#pts{font-size:24px;color:#ffc928;white-space:nowrap}
+#redire{background:#ffc928;color:#141a45;border-radius:26px;min-height:96px;font-size:clamp(30px,8vw,46px);font-weight:700;display:flex;align-items:center;justify-content:center;gap:16px;width:100%;overflow-wrap:anywhere;line-height:1.1}
+#redire svg{width:42px;height:42px;flex:none}
+#im4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#im4 button{background:#fff;color:#141a45;border-radius:28px;font-size:min(24vw,13vh,130px);line-height:1;font-weight:700}
+#im4 .ok{background:#35c26b}#im4 .no{opacity:.25}
+#suite{background:#d8322a;color:#fff;border-radius:24px;height:76px;font-size:24px;font-weight:700}
+#suite[disabled]{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+#cadre{position:relative;display:grid;min-height:0}
+#vajeu{position:absolute;z-index:1;left:28px;top:16px;height:52px;border-radius:26px;background:#141a45;color:#fff;display:flex;align-items:center;gap:8px;padding:0 18px 0 12px;font-size:18px;font-weight:700}#vajeu svg{width:28px;height:28px}
+#micro{position:absolute;right:28px;top:16px;width:52px;height:52px;border-radius:50%;background:#fff;color:#141a45;display:grid;place-items:center;padding:0}#micro svg{width:28px;height:28px}
+dialog{border:0;border-radius:24px;padding:22px;width:min(94vw,440px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
+dialog h2{margin:0;font-size:32px;line-height:1.15;overflow-wrap:anywhere}dialog p{margin:6px 0 14px}
+dialog button,dialog label{display:block;width:100%;min-height:52px;border-radius:14px;border:2px solid var(--line);background:none;padding:11px 14px;margin-top:10px;text-align:center;cursor:pointer}
+#enr{background:#d8322a;border-color:#d8322a;color:#fff;font-weight:700;font-size:20px;min-height:68px}#enr.on{background:#141a45;border-color:#d8322a}
+#garder{background:#187a3c;border-color:#187a3c;color:#fff;font-weight:700}
+#fich{position:absolute;opacity:0;width:1px;height:1px}#fich:focus-visible+label{outline:3px solid var(--red)}
+footer{margin-top:36px;background:var(--hero);color:#fff;padding:26px 0 34px}
+footer h2{font-size:22px;margin:0 0 8px}footer p{max-width:66ch;margin:0 0 12px}footer a{color:var(--sun)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px 24px;margin:0 0 22px}
+dl div{display:flex;gap:12px;align-items:baseline}dt{font-weight:700;font-size:22px;color:var(--sun);width:52px;flex:none}dd{margin:0}
+</style></head><body>
+<main id="kid"><div id="th" role="group" aria-label="Thèmes"></div>
+<div id="cadre"><button id="vajeu"><svg viewBox="0 0 24 24" fill="#ffc928" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.8z"/></svg>Jeu</button><button id="carte" aria-label="Réécouter le mot"></button></div>
+<div id="bas"><button id="avant" aria-label="Mot précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="hasard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/><g fill="#d8322a"><circle cx="7.5" cy="7.5" r="1.9"/><circle cx="16.5" cy="7.5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="7.5" cy="16.5" r="1.9"/><circle cx="16.5" cy="16.5" r="1.9"/></g></svg>Au hasard</button>
+<button id="apres" aria-label="Mot suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<button class="lien" id="vamots">Tous les mots, pour les parents</button></main>
+<main id="jeu" hidden><div id="haut"><button id="fini">Retour</button><span id="pts" aria-live="polite"></span></div>
+<button id="redire" aria-label="Réécouter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9z"/><path d="M15 8.5a5 5 0 0 1 0 7M17.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="mot"></span></button><div id="im4"></div><button id="suite" disabled>Encore !</button></main>
+<div id="mots" hidden><header><div class="in">
+<h1>Comment on dit.. en mooré?</h1>
+<input id="q" type="search" autocomplete="off" placeholder="Écris un mot : lion, merci, manger" aria-label="Chercher un mot en français ou en mooré">
+<div id="big" aria-live="polite"></div>
+<div class="row"><button id="ecoute">Écouter</button><button id="fav" aria-pressed="false">Ajouter aux favoris</button><button id="retour">Retour aux images</button></div>
+</div><div class="weave"></div></header>
+<div class="in">
+<section id="dico"><nav id="tabs" aria-label="Thèmes"></nav><ul id="list"></ul>
+<p id="none" hidden></p></section>
+</div>
+<footer><div class="in">
+<h2>Lire le mooré</h2>
+<dl><div><dt>u</dt><dd>« ou » de loup</dd></div><div><dt>ʋ</dt><dd>entre « ou » et « o »</dd></div><div><dt>e</dt><dd>« é » de bébé</dd></div><div><dt>ɛ</dt><dd>« è » de mère</dd></div><div><dt>ɩ</dt><dd>entre « i » et « é »</dd></div><div><dt>ã ẽ ĩ õ ũ</dt><dd>voyelles dites par le nez</dd></div><div><dt>aa</dt><dd>voyelle double : on la tient plus longtemps</dd></div><div><dt>g</dt><dd>toujours dur, comme dans gâteau</dd></div></dl>
+<h2>D'où viennent les mots</h2>
+<p>Les mots et les phrases viennent du <a href="https://www.webonary.org/moore/">dictionnaire mooré-français-anglais</a> d'Urs Niggli (2021). La prononciation et le vocabulaire changent un peu d'une région à l'autre.</p>
+<h2>La voix</h2>
+<p>Chaque mot est dit en français, puis en mooré. La plupart des mots sont dits par des voix de synthèse, quelques-uns par une vraie personne. La voix française est <a href="https://huggingface.co/rhasspy/piper-voices">Siwis, de Piper</a> (CC BY 4.0). La voix mooré est le modèle <a href="https://huggingface.co/facebook/mms-tts-mos">MMS de Meta</a>, sous licence CC BY-NC 4.0, sans usage commercial. La voix mooré peut se tromper, surtout sur le ton des mots courts. L'oreille d'un proche qui parle mooré reste la meilleure référence.</p>
+</div></footer></div>
+<script>{
+// theme | français | mooré | image | note ; "?" en tête du mooré = source informelle, à vérifier
+const RAW=`Saluer|Bonjour (le matin)|Ne y beoogo|🌅|
+Saluer|Bonjour (à midi)|Ne y wĩndga||
+Saluer|Bonsoir|Ne y zaabre|🌆|
+Saluer|Bonne nuit|Wẽnd na|🛌🏾|
+Saluer|Bienvenue|Ne y waoongo|🤗|
+Saluer|Au revoir, à tout à l'heure|Bilfu|👋🏾|Le mot veut aussi dire « un peu »
+Saluer|Merci|Barka|🙏🏾|
+Saluer|Merci (à plusieurs, ou poli)|Y barka||
+Saluer|Non|Ayo|👎🏾|
+Saluer|D'accord|Woo||
+Saluer|Oui|N-ye|👍🏾|On dit aussi õhõ
+Saluer|Pardon, excusez-moi|Gaafara||
+Saluer|Comment allez-vous ?|Y yĩns kibare?||
+Saluer|Au revoir (que Dieu nous donne un autre jour)|Wẽnd na kõ-d nindaare||
+Saluer|Que Dieu donne la santé !|Wẽnd na kõt laafɩ!||
+Phrases|Quel est ton nom ?|Fo yʋʋr la bõe?||
+Phrases|Combien d'années as-tu ?|Fo tara yʋʋm a wãna?||
+Phrases|Je t'aime|Mam nonga foo|🥰|
+Phrases|Viens ici !|Wa ka!||
+Phrases|Où es-tu ?|Fo bee yɛ?|🙈|
+Phrases|Où vas-tu ?|Fo kɩbda yɛ?||
+Phrases|Que fais-tu ?|Fo maanda bõe?||
+Phrases|C'est quoi ?|Yaa bõe?||
+Phrases|Je suis ici|M bee ka||
+Phrases|Je ne sais pas|M pa mi ye||
+Phrases|Je parle le mooré|M gomda moore||
+Phrases|Je veux de l'eau|M data koom||
+Phrases|Nous voulons du pain|D data buri||
+Phrases|Je veux de la nourriture|M rata rɩɩbo||
+Phrases|Je mange du riz|M dɩta mui|🍛|
+Phrases|Je bois de l'eau|M yũuda koom|🥤|
+Phrases|La nourriture est bonne|Rɩɩbã noomame|😋|
+Phrases|Attends un peu|Yaas bilfu||
+Phrases|Viens nous aider|Wa sõng-do||
+Phrases|Que tu as bien fait !|Fo maana neere!||
+Phrases|C'est facile|Yaa nana||
+Phrases|C'est très lourd|Yaa zɩʋsg tõo||
+Phrases|C'est moi|Yaa maam||
+Phrases|Mon enfant|Mam biiga||
+Phrases|Je suis fort|M tara pãnga|💪🏾|
+Phrases|Regarde bien !|Ges neere!||
+Phrases|Ouvre ton livre|Lak f sebrã|📖|
+Phrases|Ferme la porte|Pag rignoorã|🚪|
+Phrases|Lave tes mains avant de manger|Nudg f nugã n yaool n dɩ|🧼|
+Phrases|Ne te fâche pas|Da puug f sũur ye|😠|
+Phrases|N'insulte pas les gens|Ra tʋʋs neb ye||
+Phrases|Je vais rentrer chez moi|M na n kuilame||
+Phrases|Je vais au marché|Mam dabda raaga||
+Phrases|Je te cherche|Mam baooda foo||
+Phrases|Il est venu, elle est venue|A waame||
+Phrases|Il pleut|Saagã niidame|☔|
+Phrases|Il fait très chaud|Wĩntoogã zabdame|🥵|
+Phrases|Il est content, elle est contente|A sũur yaa noogo||
+Phrases|Il court à toute allure|A wudgda tẽnn|🏃🏾|
+Phrases|Il a attrapé le ballon en vol|A soka ballã||
+Phrases|Le chien aboie|Baagã wesdame|🐶|
+Phrases|Que Dieu vous couche paisiblement|Wẽnd na gãneg-y bãane||
+Famille|papa, père|ba|👨🏾|
+Famille|maman, mère|ma|👩🏾|
+Famille|enfant|biiga|🧒🏾|Plusieurs : kamba
+Famille|bébé|bi-pɛɛlga|👶🏾|Plusieurs : kom-peelse
+Famille|garçon|bi-ribla|👦🏾|Plusieurs : kom-dibli
+Famille|fille|bi-pugla|👧🏾|Plusieurs : kom-pugli
+Famille|frère|ba-biiga||
+Famille|grand frère, grande sœur|kasem||
+Famille|homme|raoa|🧔🏾|Plusieurs : rapa
+Famille|femme|paga|👩🏾|Plusieurs : pagba
+Famille|famille, parenté|buudu|👪|
+Famille|petit frère, petite sœur|yaoa||
+Famille|grand-père|yaab-raoogo|👴🏾|
+Famille|grand-mère|yaab-poaka|👵🏾|
+Famille|tante|pʋgdba||
+Famille|ami|zoa||
+Famille|chef, roi|naaba|👑|
+Famille|soldat|sodaaga|🪖|
+Famille|joueur|reem-dɛɛma||
+Animaux|chien|baaga|🐕|Plusieurs : baase
+Animaux|chat|yuuga|🐈|Plusieurs : yuusi
+Animaux|vache, bœuf|naafo|🐄|Plusieurs : niisi, niigi
+Animaux|mouton|peosgo|🐑|Plusieurs : piisi
+Animaux|chèvre|bʋʋga|🐐|Plusieurs : bʋʋse
+Animaux|âne|bõanga|🫏|Plusieurs : bõanse
+Animaux|cheval|weefo|🐎|Plusieurs : wiidi
+Animaux|poule|no-yãanga|🐔|Plusieurs : no-yãanse
+Animaux|coq|no-raoogo|🐓|Plusieurs : no-raado
+Animaux|poussin|no-bila|🐥|Plusieurs : no-bi
+Animaux|pintade|kãoongo||Plusieurs : kĩini
+Animaux|canard|lada|🦆|
+Animaux|cochon|kukuri|🐖|Plusieurs : kukuya
+Animaux|lion|gɩgemde|🦁|Plusieurs : gɩgma
+Animaux|éléphant|wobgo|🐘|Plusieurs : wobdo
+Animaux|singe|wãamba|🐒|Plusieurs : wãamse
+Animaux|hyène|katre||Plusieurs : kata
+Animaux|lièvre|soaamba|🐇|Plusieurs : soomse
+Animaux|serpent|waafo|🐍|Plusieurs : wiisi
+Animaux|crocodile|yẽbga|🐊|Plusieurs : yẽbse
+Animaux|tortue|kuri|🐢|Plusieurs : kuya
+Animaux|poisson|zĩifu|🐟|Plusieurs : zĩma
+Animaux|grenouille|loanga|🐸|Plusieurs : lomse
+Animaux|margouillat|bãnga|🦎|Plusieurs : bãnse
+Animaux|oiseau|liuula|🐦|Plusieurs : liuuli
+Animaux|abeille|sĩifu|🐝|Plusieurs : sĩ
+Animaux|fourmi|gũuri|🐜|Plusieurs : gũya
+Animaux|moustique|rũnga|🦟|Plusieurs : rũmsi
+Animaux|mouche|zõaaga|🪰|Plusieurs : zõose
+Animaux|araignée|sʋlga|🕷️|Plusieurs : sʋlse
+Animaux|souris|yõngre|🐁|Plusieurs : yõense
+Animaux|girafe|tilyã|🦒|Plusieurs : tilyã-rãmba
+Animaux|hippopotame|yemde|🦛|Plusieurs : yɛma
+Animaux|chameau|yʋgemde|🐪|Plusieurs : yʋgma
+Animaux|crapaud|pondre||Plusieurs : poanda
+Animaux|pigeon|wãnda|🕊️|Plusieurs : wala
+Corps|tête|zugu||Plusieurs : zutu
+Corps|cheveux|zoobdo||
+Corps|visage|nenga||
+Corps|œil|nifu|👁️|Les deux yeux : nini
+Corps|oreille|tʋbre|👂🏾|Les deux : tʋba
+Corps|nez|yõore|👃🏾|
+Corps|bouche|noore|👄|
+Corps|dent|yẽnde|🦷|Plusieurs : yẽna
+Corps|langue|zɩlemde|👅|
+Corps|cou|yubla||
+Corps|bras|kanga|💪🏾|Les deux : kamse
+Corps|main|nugu|✋🏾|Les deux : nusi
+Corps|doigt|nug-bila||Plusieurs : nug-biisi
+Corps|ventre|pʋʋre||
+Corps|dos|poore||
+Corps|jambe|karga|🦵🏾|Les deux : karse
+Corps|genou|rũmdi||Les deux : rũma
+Corps|pied|naoore|🦶🏾|Les deux : naoa
+Corps|cœur|sũuri|❤️|
+Corps|épaule|bãoko||
+Corps|os|kõbre|🦴|
+Corps|peau|gãongo||
+Manger|eau|koom|💧|
+Manger|lait|bĩisim|🥛|
+Manger|pain|buri|🥖|
+Manger|riz|mui|🍚|
+Manger|tô (pâte de mil)|sagbo||
+Manger|sauce|zẽedo|🍲|
+Manger|viande|nemdo|🍖|
+Manger|œuf|gelle|🥚|
+Manger|sel|yamsem|🧂|
+Manger|sucre|sʋkre||
+Manger|miel|sɩɩdo|🍯|
+Manger|haricot|bengre|🫘|
+Manger|arachide|nanguri|🥜|
+Manger|mil|ki||
+Manger|maïs|kamaana|🌽|
+Manger|igname|busa||
+Manger|patate douce|nayũuri|🍠|
+Manger|gombo|maande||
+Manger|tomate|tomaato|🍅|
+Manger|oignon|gebre|🧅|
+Manger|mangue|mangre|🥭|
+Manger|banane|banande|🍌|
+Manger|orange|orãase|🍊|
+Manger|beignets de haricot|samsa||
+Manger|poulet|no-rɩbla|🍗|
+Manger|huile|kaam||
+Manger|papaye|mang-taamde||
+Manger|pastèque|narɩ|🍉|
+Manger|faim|kom||
+Manger|soif|ko-yũudu||
+Compter|un|yembre|1|
+Compter|deux|yiibu|2|
+Compter|trois|tãabo|3|
+Compter|quatre|naase|4|
+Compter|cinq|nu|5|
+Compter|six|yoobe|6|
+Compter|sept|yopoe|7|
+Compter|huit|nii|8|
+Compter|neuf|wɛ|9|
+Compter|dix|piiga|10|
+Compter|onze|piig la a ye|11|
+Compter|douze|piig la a yiibu|12|
+Compter|treize|piig la a tãabo|13|
+Compter|quatorze|piig la a naase|14|
+Compter|quinze|piig la a nu|15|
+Compter|seize|piig la a yoobe|16|
+Compter|dix-sept|piig la a yopoe|17|
+Compter|dix-huit|piig la a nii|18|
+Compter|dix-neuf|piig la a wɛ|19|
+Compter|vingt|pisi|20|
+Compter|trente|pis-tã|30|
+Compter|quarante|pis-naase|40|
+Compter|cinquante|pis-nu|50|
+Compter|soixante|pis-yoobe|60|
+Compter|soixante-dix|pis-yopoe|70|
+Compter|quatre-vingts|pis-nii|80|
+Compter|quatre-vingt-dix|pis-wae|90|
+Compter|cent|koabga|100|
+Maison et école|maison, case|roogo|🛖|
+Maison et école|porte|kʋɩlenga|🚪|
+Maison et école|lit|gãaga|🛏️|
+Maison et école|chaise|goeele|🪑|
+Maison et école|couteau|sʋʋga|🔪|
+Maison et école|cuillère|rɩtga|🥄|
+Maison et école|vêtements, habits|futu|👕|
+Maison et école|chapeau|pugla|👒|
+Maison et école|chaussure|naoodre|👞|
+Maison et école|vélo, bicyclette|keekee|🚲|
+Maison et école|voiture|mobilli|🚗|
+Maison et école|avion|sɩlga|✈️|
+Maison et école|ballon|balle|⚽|
+Maison et école|tambour|gãngãoogo|🥁|
+Maison et école|argent, monnaie|ligdi|🪙|
+Maison et école|livre|sebre|📖|
+Maison et école|école|lekolle|🏫|
+Maison et école|salle de classe|karen-doogo||
+Maison et école|élève|karen-biiga|🎒|
+Maison et école|lampe|lampã|💡|
+Maison et école|marmite|rʋko||
+Maison et école|assiette|la-tɛrga||
+Maison et école|clé|kʋɩlen-bila|🔑|
+Maison et école|savon|safãnde|🧼|
+Maison et école|sac|korgo|👜|
+Maison et école|moto|bug-bugi|🏍️|
+Maison et école|camion|lo-bedre|🚚|
+Maison et école|train|tẽre|🚆|
+Maison et école|téléphone|telephonde|📱|
+Maison et école|jouet|reem teoogo|🧸|
+Maison et école|cadeau|kũuni|🎁|
+Maison et école|conte|solemde||
+Dehors|arbre|tɩɩga|🌳|
+Dehors|champ|pʋʋgo|🌾|
+Dehors|chemin, route|sore|🛤️|
+Dehors|terre|tẽnga|🌍|
+Dehors|ciel|saasẽ||
+Dehors|chaleur|tʋʋlem|🌡️|
+Dehors|froid|waoodo|🥶|
+Dehors|soleil|wĩntoogo|☀️|
+Dehors|lune|kiuugu|🌙|
+Dehors|étoile|ãdga|⭐|Plusieurs : ãdse
+Dehors|pluie|saaga|🌧️|
+Dehors|vent|sebgo|💨|
+Dehors|feu|bugum|🔥|
+Dehors|nuage|sawadgo|☁️|
+Dehors|montagne|tãnga|⛰️|
+Dehors|fleur|puugu|🌸|
+Dehors|pierre|kugri|🪨|
+Dehors|rivière|kʋɩlga||
+Dehors|marché|raaga||
+Dehors|puits|bulga||
+Quand|jour|raare|☀️|
+Quand|hier|zaamẽ||
+Quand|aujourd'hui|rũndã||
+Quand|demain|beoogo||
+Quand|matin|yibeoogo||
+Quand|midi|wĩnto-sʋka||
+Quand|soir, après-midi|zaabre||
+Quand|nuit|yʋngo||
+Quand|lundi|tẽne||
+Quand|mardi|talaato||
+Quand|mercredi|arba||
+Quand|jeudi|alkamisa||
+Quand|vendredi|arzũma||
+Quand|samedi|sibri||
+Quand|dimanche|rimaasa||On dit aussi hato
+Quand|fête|kibsa||
+Quand|Noël|noelle|🎄|
+Faire|manger|rɩ|🍽️|On écrit aussi dɩ
+Faire|boire|yũ|🥤|
+Faire|dormir|gũsi|😴|
+Faire|venir|wa||
+Faire|courir|zoe|🏃🏾|
+Faire|s'asseoir|zĩndi||
+Faire|attendre|gũ||
+Faire|chanter|yɩɩle|🎤|
+Faire|écouter|kelge|🎧|
+Faire|écrire|gʋlse|✍🏾|
+Faire|apprendre|zãmse||
+Faire|chercher|bao|🔎|
+Faire|donner|kõ||
+Faire|acheter|da|🛒|
+Faire|aider|sõnge|🤝🏾|
+Faire|aimer|nonge|❤️|
+Faire|jouer|reeme||
+Faire|rire|la|😄|
+Faire|pleurer|yãbe|😢|
+Faire|marcher|kẽne|🚶🏾|
+Faire|danser|sao|💃🏾|
+Faire|se laver|so|🚿|
+Faire|parler|gome||
+Faire|regarder|gese|👀|
+Faire|lire|karme||
+Faire|travailler|tʋme||
+Faire|partir, aller|kẽnge||
+Faire|tomber|lʋɩ||
+Faire|prendre|dɩke||
+Décrire|grand, gros|bedre||
+Décrire|petit|bilfu||
+Décrire|beau, belle, joli|neere||
+Décrire|bon, bonne|sõngo||
+Décrire|chaud|tʋʋlga|🔥|
+Décrire|blanc|pɛɛlga|⚪|
+Décrire|noir|sablga|⚫|
+Décrire|bleu|bʋla|🔵|
+Décrire|beaucoup|wʋsgo||
+Décrire|combien ?|wãna?||
+Décrire|long, grand de taille|woko||
+Décrire|nouveau, neuf|paalle||
+Décrire|vieux|kʋdre||
+Décrire|fort, robuste|kɩdbre||
+Décrire|froid, frais|maasga||
+Décrire|lourd|zɩsgo||
+Décrire|doux, tendre|bʋgsgo||
+Décrire|rouge|miuugu|🔴|
+Décrire|jaune|kõodre|🟡|
+Décrire|vert|bengre|🟢|
+Décrire|vite|tao-tao||
+Décrire|lentement, doucement|bilf-bilfu||`;
+const D=RAW.split('\n').map(l=>{const [t,f,m,p,n]=l.split('|'),v=m[0]=='?';return{t,f,m:v?m.slice(1):m,p,n,v}});
+const $=i=>document.getElementById(i);
+const norm=s=>s.toLowerCase().replace(/œ/g,'oe').replace(/[ʋ]/g,'u').replace(/ɩ/g,'i').replace(/ɛ/g,'e').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+D.forEach(e=>{e.k=e.f+'='+e.m;e.nf=norm(e.f);e.nm=norm(e.m);e.nn=norm(e.n)});
+let favs=[];try{favs=JSON.parse(localStorage.getItem('mooreFav'))||[]}catch{}
+let theme='Tout',cur=D.find(e=>e.f=='éléphant'),vue='kid';
+const themes=['Tout','Favoris',...new Set(D.map(e=>e.t))];
+const score=(e,q)=>{let b=0;for(const s of [e.nf,e.nm,e.nn]){if(s==q)b=Math.max(b,4);else if((' '+s+' ').includes(' '+q+' '))b=Math.max(b,3);else if((' '+s).includes(' '+q))b=Math.max(b,2);else if(q.length>2&&s.includes(q))b=Math.max(b,1)}return b};
+function big(){
+ $('big').innerHTML=`<div class="fr"><span class="pic">${cur.t=='Compter'?'':cur.p}</span> ${cur.f}</div><div class="mo" lang="mos">${cur.m}</div><div class="tip">${[cur.n,cur.v?'À vérifier avec quelqu\'un qui parle mooré':''].filter(Boolean).join('. ')}</div>`;
+ const on=favs.includes(cur.k);$('fav').setAttribute('aria-pressed',on);$('fav').textContent=on?'Dans les favoris':'Ajouter aux favoris'}
+// son-images.json (mots illustrés) puis son-autres.json : { "francais": mp3 en base64 } ; "m:francais" = mooré seul, pour le jeu
+const au=new Audio();let url='',attente=null;const SON={};
+const bouton=t=>$('ecoute').textContent=t;
+const cle=e=>norm(e.f).replace(/ /g,'-');
+const charge=n=>fetch(n).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{Object.assign(SON,j);if(attente&&SON[attente[1]]){const a=attente;attente=null;son(...a)}});
+let fini=false;
+charge('son-images.json').catch(()=>{}).then(()=>charge('son-autres.json')).catch(()=>{}).then(()=>{fini=true;if(attente){attente=null;bouton('Son indisponible')}});
+const octets=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+const joue=b=>{au.pause();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);au.src=url;au.play().catch(()=>{})};
+function son(e,k=cle(e)){
+ const b=SON[k];au.pause();
+ if(!b){if(fini)bouton('Son indisponible');else{attente=[e,k];bouton('Chargement du son')}return}
+ attente=null;bouton('Écouter');joue(new Blob([octets(b)],{type:'audio/mpeg'}))}
+function list(){
+ const q=norm($('q').value);
+ let r=q?D.map(e=>[score(e,q),e]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]):D.filter(e=>theme=='Tout'||(theme=='Favoris'?favs.includes(e.k):e.t==theme));
+ $('tabs').innerHTML=themes.map(t=>`<button data-t="${t}" aria-pressed="${!q&&t==theme}">${t}</button>`).join('');
+ $('list').innerHTML=r.map(e=>`<li><button data-i="${D.indexOf(e)}"><i aria-hidden="true">${e.p}</i><span><b lang="mos">${e.m}</b><span>${e.f}</span></span></button></li>`).join('');
+ $('list').className=r.some(e=>e.p)?'':'np';
+ $('none').hidden=r.length>0;
+ $('none').textContent=q?'Ce mot n\'est pas encore dans l\'appli. Essaie un mot plus simple, ou cherche-le dans le dictionnaire, en bas de page.':'Aucun favori pour l\'instant. Choisis un mot, puis touche « Ajouter aux favoris ».';
+ if(q&&r[0]){cur=r[0];big()}}
+// écran des enfants
+const IM=D.filter(e=>e.p),TH=[['Tout','🎲','#ffc928'],['Animaux','🦁','#9fe0ff'],['Manger','🥭','#ff9d5c'],['Famille','👪','#ffb3c7'],['Corps','👂🏾','#f7c9a0'],['Compter','','#ffc928'],['Maison et école','🎒','#c9b8ff'],['Dehors','🌳','#9fe3a1'],['Faire','🏃🏾','#ff9d5c'],['Saluer','👋🏾','#ffc928'],['Phrases','🥰','#ffb3c7'],['Décrire','🔴','#c9b8ff']];
+let kt='Tout',sac=[],img=IM.find(e=>e.f=='éléphant');
+const mele=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const choix=()=>IM.filter(e=>kt=='Tout'||e.t==kt);
+function tire(){if(!sac.length){sac=mele(choix());if(sac.length>1&&sac.at(-1)==img)sac.unshift(sac.pop())}return sac.pop()}
+function carte(anim){
+ $('carte').style.setProperty('--c',(TH.find(t=>t[0]==img.t)||TH[0])[2]);
+ $('carte').innerHTML=`<span class="im ${anim?'pop':''}" aria-hidden="true">${img.p}</span><span class="m" lang="mos">${img.m}</span><span class="f">${img.f}</span>`}
+const themesKid=()=>{$('th').innerHTML=TH.map(([t,p])=>`<button data-t="${t}" aria-pressed="${t==kt}"><span aria-hidden="true">${p||'<b>1 2</b>'}</span>${t=='Maison et école'?'Maison':t}</button>`).join('')};
+function hasard(){img=tire();carte(1);son(img)}
+$('hasard').onclick=hasard;$('carte').onclick=()=>{carte(1);son(img)};
+// dans l'ordre du thème, en boucle ; depuis une image d'un autre thème, on part du début
+const pas=d=>{const c=choix(),i=c.indexOf(img);img=c[i<0?0:(i+d+c.length)%c.length];carte(1);son(img)};
+$('avant').onclick=()=>pas(-1);$('apres').onclick=()=>pas(1);
+$('th').onclick=e=>{const b=e.target.closest('button');if(!b)return;kt=b.dataset.t;sac=[];for(const x of $('th').children)x.setAttribute('aria-pressed',x==b);if(kt=='Compter'){img=choix()[0];carte(1);son(img)}else hasard()};
+// jeu : écouter le mooré, toucher l'image
+let but=null,pts=0;
+function question(){
+ let c=choix().filter(e=>e!=but);if(new Set(c.map(e=>e.p)).size<4)c=IM.filter(e=>e!=but);
+ but=c[Math.random()*c.length|0];
+ const o=[but];for(const e of mele(IM.filter(e=>e.t==but.t)).concat(mele([...IM])))if(o.length<4&&!o.some(x=>x.p==e.p||x.m==e.m))o.push(e);
+ $('mot').textContent=but.m;$('suite').disabled=true;$('pts').textContent=pts?'★ '+pts:'';
+ $('im4').innerHTML=mele(o).map(e=>`<button data-k="${e==but?1:0}" aria-label="${e.f}">${e.p}</button>`).join('');son(but,'m:'+cle(but))}
+$('im4').onclick=e=>{const b=e.target.closest('button');if(!b||!$('suite').disabled||b.className=='no')return;
+ if(b.dataset.k=='1'){if(![...$('im4').children].some(x=>x.className=='no'))pts++;b.className='ok pop';for(const x of $('im4').children)if(x!=b)x.className='no';$('pts').textContent='★ '+pts;$('suite').disabled=false;son(but)}
+ else{b.className='no';son(but,'m:'+cle(but))}};
+$('redire').onclick=()=>son(but,'m:'+cle(but));$('suite').onclick=question;
+window.retour=()=>vue=='kid'?false:(montre('kid'),true);window.silence=()=>au.pause();
+function montre(v){vue=v;for(const x of['kid','jeu','mots'])$(x).hidden=x!=v;au.pause();attente=null;scrollTo(0,0)}
+$('vajeu').onclick=()=>{montre('jeu');question()};$('fini').onclick=$('retour').onclick=()=>montre('kid');$('vamots').onclick=()=>{montre('mots');list()};
+$('q').oninput=list;
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('tabs').scrollLeft;theme=b.dataset.t;$('q').value='';list();$('tabs').scrollLeft=x};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=D[b.dataset.i];big();son(cur);scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('fav').onclick=()=>{favs=favs.includes(cur.k)?favs.filter(k=>k!=cur.k):[...favs,cur.k];try{localStorage.setItem('mooreFav',JSON.stringify(favs))}catch{}big();if(theme=='Favoris')list()};
+$('ecoute').onclick=()=>son(cur);
+const start=s=>{if(s?.theme){theme=s.theme;$('q').value=s.q||'';cur=D.find(e=>e.k==s.k)||cur;kt=s.kt||kt;img=IM.find(e=>e.k==s.i)||img;pts=s.pts|0}
+ big();list();themesKid();carte();if(s?.vue)montre(s.vue);if(s?.vue=='jeu')question()};
+start();
+}</script><script>navigator.serviceWorker?.register('hors-ligne.js').catch(()=>{})</script></body></html>
